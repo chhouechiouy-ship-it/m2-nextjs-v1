@@ -5,8 +5,8 @@ import {
   LayoutDashboard,
   Settings,
 } from "lucide-react";
-import { cn } from "cn";
-
+import {  } from "@/components/ui/button";
+import {  } from "@/components/ui/card";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -32,9 +32,10 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
 type NavItem = {
   label: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  icon: typeof LayoutDashboard;
   href: string;
   isActive?: boolean;
 };
@@ -46,6 +47,7 @@ type NavGroup = {
 
 type SidebarData = {
   logo: {
+    href: string | undefined;
     src: string;
     alt: string;
     title: string;
@@ -57,6 +59,7 @@ type SidebarData = {
 
 const sidebarData: SidebarData = {
   logo: {
+    href: "https://shadcnblocks.com",
     src: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
     alt: "Shadcnblocks",
     title: "Shadcnblocks",
@@ -90,17 +93,19 @@ const SidebarLogo = ({ logo }: { logo: SidebarData["logo"] }) => {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <SidebarMenuButton size="lg">
-          <div className="flex aspect-square size-8 items-center justify-center rounded-sm bg-primary">
+        <SidebarMenuButton size="lg" className="gap-2" render={<a href={logo.href} target="_blank" rel="noopener noreferrer" />}>
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center">
             <img
               src={logo.src}
               alt={logo.alt}
-              className="size-6 text-primary-foreground invert dark:invert-0"
+              className="rounded-full"
             />
           </div>
-          <div className="flex flex-col gap-0.5 leading-none">
-            <span className="font-medium">{logo.title}</span>
-            <span className="text-xs text-muted-foreground">
+          <div className="flex flex-col items-start">
+            <span className="font-medium leading-none">
+              {logo.title}
+            </span>
+            <span className="text-sm text-muted-foreground">
               {logo.description}
             </span>
           </div>
@@ -124,7 +129,9 @@ const AppSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton isActive={item.isActive} render={<a href={item.href} />}>{item.label}</SidebarMenuButton>
+                    <SidebarMenuButton isActive={item.isActive} render={<item.icon className="h-4 w-4" />}>
+                      {item.label}
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
@@ -139,7 +146,9 @@ const AppSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
             <SidebarMenu>
               {sidebarData.footerGroup.items.map((item) => (
                 <SidebarMenuItem key={item.label}>
-                  <SidebarMenuButton render={<a href={item.href} />}>{item.label}</SidebarMenuButton>
+                  <SidebarMenuButton render={<item.icon className="h-4 w-4" />}>
+                    {item.label}
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -161,7 +170,7 @@ const SidebarComponent = ({ className }: SidebarComponentProps) => {
       <AppSidebar />
       
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+        <header className="flex items-center space-x-2 border-b px-4 py-2">
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
@@ -179,8 +188,8 @@ const SidebarComponent = ({ className }: SidebarComponentProps) => {
             </BreadcrumbList>
           </Breadcrumb>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4">
-          <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+        <div className="flex h-full flex-col overflow-y-auto">
+          <div className="flex-1" />
         </div>
       </SidebarInset>
     </SidebarProvider>

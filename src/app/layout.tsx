@@ -4,7 +4,6 @@ import "./globals.css";
 import { NavbarComponent } from "@/components/layout/navbar/NavbarComponent";
 import { Suspense } from "react";
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -36,7 +35,7 @@ export default function RootLayout(
        <NavbarComponent/>
         {children} 
         {modal}
-        {/* <footer className="bg-blue-500">Footer</footer> */}
+        {/* <ProductCardListComponents/> */}
        </Suspense>
         
       </body>
