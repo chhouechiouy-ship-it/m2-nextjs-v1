@@ -24,7 +24,7 @@ export type ProductCategory =
   | "lipstick" 
   | "nailpolish" 
   | "ckone" 
-  | "coconoir" 
+  | "coconoir"
   | "jadore" 
   | "gucci" 
   | "dolce";
@@ -748,7 +748,7 @@ export default function ProductsPage() {
                   ))
                 )}
               </div>
-
+              
               {/* Drawer Footer */}
               {cartItems.length > 0 && (
                 <div className="p-6 border-t border-gray-100 bg-white space-y-4">
